@@ -1,0 +1,21 @@
+[versions]
+spring-boot = "3.5.13"
+spring-dependency-management = "1.1.7"
+lombok = "1.18.34"
+junit-platform = "1.12.2"
+platform-governance = "4.0.0"
+platform-security = "4.0.0"
+platform-integrations = "4.0.0"
+
+[plugins]
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
+
+[libraries]
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit-platform" }
+platform-runtime-bom = { module = "io.github.jho951.platform:platform-runtime-bom", version.ref = "platform-integrations" }
+platform-governance-bom = { module = "io.github.jho951.platform:platform-governance-bom", version.ref = "platform-governance" }
+platform-governance-starter = { module = "io.github.jho951.platform:platform-governance-starter" }
+platform-security-bom = { module = "io.github.jho951.platform:platform-security-bom", version.ref = "platform-security" }
+platform-security-starter = { module = "io.github.jho951.platform:platform-security-starter", version.ref = "platform-security" }
+platform-security-governance-bridge = { module = "io.github.jho951.platform:platform-security-governance-bridge", version.ref = "platform-integrations" }

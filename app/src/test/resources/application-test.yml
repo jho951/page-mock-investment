@@ -1,0 +1,10 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+platform:
+  security:
+    enabled: false
+    auth:
+      enabled: false

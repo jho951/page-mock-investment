@@ -1,0 +1,56 @@
+plugins {
+    id 'base'
+    alias(libs.plugins.spring.dependency.management) apply false
+}
+
+allprojects {
+    group = providers.gradleProperty('project_group').get()
+    version = providers.gradleProperty('project_version').get()
+}
+
+def sharedSpringModules = [project(':app'), project(':common')]
+
+subprojects {
+    apply plugin: 'java'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(providers.gradleProperty('java_version').get().toInteger())
+        }
+    }
+
+    configurations {
+        compileOnly {
+            extendsFrom annotationProcessor
+        }
+    }
+
+    dependencies {
+        compileOnly libs.lombok
+        annotationProcessor libs.lombok
+        testCompileOnly libs.lombok
+        testAnnotationProcessor libs.lombok
+        testRuntimeOnly libs.junit.platform.launcher
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = providers.gradleProperty('project_encoding').get()
+        options.compilerArgs += ['-Xlint:unchecked']
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        jvmArgs '-Xshare:off'
+        failOnNoDiscoveredTests = false
+    }
+}
+
+configure(sharedSpringModules) {
+    apply plugin: 'io.spring.dependency-management'
+
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${libs.versions.spring.boot.get()}"
+        }
+    }
+}
